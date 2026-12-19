@@ -1,7 +1,7 @@
 # sb-ctrl-ui: build the Vite SPA, then ship the files only. The image holds no
 # web server. On start it copies the app and a config.js into /out and exits.
 # The proxy of sb-stack serves /out from a shared volume.
-FROM node:26-slim@sha256:93330489917cc57bb5e8a42bed374e39b892d93bb7b8389b61e2a139f434016c AS build
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
