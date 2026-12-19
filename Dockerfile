@@ -1,7 +1,7 @@
 # sb-ctrl-ui: build the Vite SPA, then ship the files only. The image holds no
 # web server. On start it copies the app and a config.js into /out and exits.
 # The proxy of sb-stack serves /out from a shared volume.
-FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
+FROM node:26-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # BusyBox gives the entrypoint sh, awk, cp and find, and nothing else.
-FROM busybox:musl@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6
+FROM busybox:musl@sha256:d08c8fa1bd2ff48a2e28bab531d5076edf66eed42730a526557206210ebe529c
 COPY --from=build /app/dist /srv
 # Writes /out/config.js from SB_API_BASE and SB_API_TOKEN, copies /srv to /out.
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
